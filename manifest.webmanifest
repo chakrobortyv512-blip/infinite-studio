@@ -1,0 +1,9 @@
+{
+  "name": "Infinite Studio",
+  "short_name": "Infinite Studio",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e0b",
+  "theme_color": "#10140f",
+  "description": "Independent AI film production workspace"
+}

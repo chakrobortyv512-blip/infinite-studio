@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "title": "The Flannan Isles Mystery",
+  "language": "English",
+  "format": "Documentary",
+  "target_runtime_minutes": 20,
+  "description": "A suspense-led mystery documentary.",
+  "resolution_target": "1080p",
+  "aspect_ratio": "16:9",
+  "scenes": [
+    {
+      "title": "The Empty Lighthouse",
+      "duration_seconds": 45,
+      "visual_prompt": "A remote lighthouse on a storm-battered island at dusk, cinematic documentary realism, slow aerial approach.",
+      "narration": "Imagine arriving at a lighthouse where the keepers have vanished without a trace."
+    },
+    {
+      "title": "The Island",
+      "duration_seconds": 60,
+      "visual_prompt": "Wide aerial view of a lonely rocky island in the North Atlantic, waves breaking against cliffs.",
+      "narration": "Far out in the Atlantic, the Flannan Isles stood exposed to the full force of the sea."
+    }
+  ]
+}

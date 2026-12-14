@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10140f">
+  <title>Infinite Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{--bg:#0b0e0b;--panel:#141a14;--panel2:#1b241b;--line:#2d3b2d;--lime:#b7ff4a;--muted:#a6b19f;--white:#f3f7ef}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 85% 0%,#1c2b17 0,transparent 34%),var(--bg);color:var(--white);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+    .wrap{max-width:1050px;margin:auto;padding:22px 16px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--lime);color:#10140f;display:grid;place-items:center;font-weight:900;font-size:22px}
+    h1{font-size:20px;margin:0;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.pill{border:1px solid #49623a;color:var(--lime);padding:7px 10px;border-radius:99px;font-size:11px;white-space:nowrap}
+    .hero{background:linear-gradient(135deg,#1c2818,#121812 65%);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:18px}
+    .eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h2{font-size:clamp(25px,5vw,38px);line-height:1.08;margin:10px 0}.hero p{color:#c1cdb9;max-width:620px;line-height:1.5;margin:0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.stat b{display:block;font-size:22px;color:var(--lime)}.stat span{font-size:11px;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card h3{font-size:15px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+    button,.button{background:var(--lime);border:0;color:#11170c;border-radius:12px;padding:11px 14px;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+    button.secondary,.button.secondary{background:#202b20;color:var(--white);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px} input,select,textarea{width:100%;background:#0d120d;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--white);font:inherit;margin:6px 0 12px}
+    label{font-size:12px;color:#c6d1c0} .drop{border:1px dashed #607a4c;border-radius:14px;padding:18px;text-align:center;background:#101710}
+    .scene{border-top:1px solid var(--line);padding:12px 0}.scene:first-of-type{border-top:0}.scene strong{font-size:13px}.scene p{margin:5px 0;color:var(--muted);font-size:12px;line-height:1.45}
+    .tag{font-size:10px;border:1px solid var(--line);padding:4px 7px;border-radius:99px;color:var(--lime)}
+    .empty{padding:18px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:12px}
+    .foot{color:#788574;font-size:11px;text-align:center;margin-top:22px}
+    @media(max-width:720px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat b{font-size:19px}.pill{display:none}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">∞</div><div><h1>INFINITE STUDIO</h1><div class="sub">YOUR PRIVATE AI FILM WORKSHOP</div></div></div>
+    <div class="pill">V0.1 · FOUNDATION</div>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">INDEPENDENT PROJECT · NOT LIFEOS</div>
+    <h2>One prompt.<br><span style="color:var(--lime)">A complete film workflow.</span></h2>
+    <p>Organise scripts, production packages and scenes in one place. The local AI generation engine will be connected in a later phase when suitable hardware is available.</p>
+    <div class="actions">
+      <button onclick="document.getElementById('importFile').click()">＋ Import production package</button>
+      <button class="secondary" onclick="newProject()">＋ New project</button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><b id="projectCount">0</b><span>PROJECTS</span></div>
+    <div class="stat"><b id="sceneCount">0</b><span>SCENES IMPORTED</span></div>
+    <div class="stat"><b id="durationTotal">0 min</b><span>PLANNED RUNTIME</span></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Current project</h3>
+      <div id="projectArea" class="empty">No project loaded yet.<br>Import a ChatGPT production package or create a project.</div>
+      <div class="actions">
+        <button class="secondary" id="exportBtn" disabled onclick="exportProject()">Export project JSON</button>
+        <button class="secondary" id="clearBtn" disabled onclick="clearProject()">Clear project</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Production package importer</h3>
+      <p class="muted">Import a structured JSON package prepared by ChatGPT. It can contain the title, language, format, narration and scene-by-scene prompts.</p>
+      <div class="drop">
+        <div style="font-size:25px">⇧</div>
+        <strong>Choose a .json package</strong>
+        <p class="muted">The package is read in this browser. Nothing is uploaded to a server.</p>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">Choose file</button>
+      </div>
+      <input id="importFile" type="file" accept=".json,application/json" hidden>
+      <p class="muted" id="importStatus" aria-live="polite">Waiting for a package.</p>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h3>Scene list</h3>
+    <div id="sceneArea" class="empty">Scenes will appear here after importing a package.</div>
+  </section>
+
+  <section class="card" style="margin-top:14px">
+    <h3>Generation engine status</h3>
+    <div style="display:flex;justify-content:space-between;gap:12px;align-items:center">
+      <div><strong>Local AI engine</strong><div class="muted">Not connected — planned for the hardware phase.</div></div>
+      <span class="tag">PLANNED</span>
+    </div>
+    <p class="muted">This version manages projects and imports production packages. It does not generate video yet and does not provide unlimited generation. The generation engine requires compatible computing hardware and installed models.</p>
+  </section>
+  <div class="foot">INFINITE STUDIO · V0.1 · Independent from LifeOS</div>
+</div>
+
+<script>
+let project = null;
+const $ = id => document.getElementById(id);
+function safe(s){return String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function render(){
+  $('projectCount').textContent = project ? 1 : 0;
+  const scenes = project?.scenes || [];
+  $('sceneCount').textContent = scenes.length;
+  const mins = scenes.reduce((a,s)=>a+(Number(s.duration_seconds)||0),0)/60;
+  $('durationTotal').textContent = (mins ? mins.toFixed(1) : 0)+' min';
+  $('exportBtn').disabled = !project; $('clearBtn').disabled = !project;
+  if(!project){$('projectArea').className='empty';$('projectArea').innerHTML='No project loaded yet.<br>Import a ChatGPT production package or create a project.';$('sceneArea').className='empty';$('sceneArea').textContent='Scenes will appear here after importing a package.';return;}
+  $('projectArea').className='';
+  $('projectArea').innerHTML=`<div class="eyebrow">${safe(project.language||'LANGUAGE NOT SET')} · ${safe(project.format||'FORMAT NOT SET')}</div><h2 style="margin:8px 0">${safe(project.title||'Untitled project')}</h2><p class="muted">${safe(project.description||'No description supplied.')}</p><p class="muted">Target runtime: ${safe(project.target_runtime_minutes||'Not specified')} minutes · ${scenes.length} scenes</p>`;
+  $('sceneArea').className='';
+  $('sceneArea').innerHTML=scenes.length?scenes.map((s,i)=>`<div class="scene"><div style="display:flex;justify-content:space-between;gap:8px"><strong>${String(i+1).padStart(2,'0')} · ${safe(s.title||'Scene '+(i+1))}</strong><span class="tag">${Number(s.duration_seconds)||0}s</span></div><p><b>Visual:</b> ${safe(s.visual_prompt||'No visual prompt')}</p><p><b>Narration:</b> ${safe(s.narration||'No narration')}</p></div>`).join(''):'<div class="empty">No scenes in this package.</div>';
+}
+function validatePackage(data){
+  if(!data || typeof data!=='object' || Array.isArray(data)) throw Error('Package must be a JSON object.');
+  if(!Array.isArray(data.scenes)) throw Error('Missing required "scenes" array.');
+  data.scenes.forEach((s,i)=>{if(!s || typeof s!=='object') throw Error('Scene '+(i+1)+' is invalid.');});
+  return data;
+}
+$('importFile').addEventListener('change',async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  try{const data=validatePackage(JSON.parse(await file.text()));project=data;$('importStatus').textContent='Imported successfully: '+file.name;render();}
+  catch(err){$('importStatus').textContent='Import failed: '+err.message;}
+  e.target.value='';
+});
+function newProject(){
+  const title=prompt('Project title?'); if(!title)return;
+  project={title,language:'English',format:'Documentary',target_runtime_minutes:20,description:'New project created in Infinite Studio.',scenes:[]};
+  $('importStatus').textContent='New project created.';render();
+}
+function exportProject(){
+  if(!project)return;
+  const blob=new Blob([JSON.stringify(project,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(project.title||'infinite-studio-project').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function clearProject(){if(confirm('Clear the current project from this screen?')){project=null;$('importStatus').textContent='Project cleared.';render();}}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+render();
+</script>
+</body>
+</html>
